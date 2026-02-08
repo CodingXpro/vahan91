@@ -1,0 +1,230 @@
+{
+  "info": {
+    "_postman_id": "vahan91-backend-main-collection",
+    "name": "Vahan91 Backend API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "All API endpoints for Vahan91 backend. Update baseUrl as needed."
+  },
+  "item": [
+    {
+      "name": "User - Check Existence",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"phoneNumber\": \"1234567890\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/user/exist", "host": ["{{baseUrl}}"], "path": ["user", "exist"] }
+      }
+    },
+    {
+      "name": "User - Onboarding",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"businessName\": \"Test Biz\",\n  \"businessType\": \"Retail\",\n  \"phoneNumber\": \"1234567890\",\n  \"enableBiometric\": true,\n  \"gstin\": \"22AAAAA0000A1Z5\",\n  \"officeAddress\": \"123 Main St\",\n  \"city\": \"City\",\n  \"state\": \"State\",\n  \"pinCode\": \"123456\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/user/onboarding", "host": ["{{baseUrl}}"], "path": ["user", "onboarding"] }
+      }
+    },
+    {
+      "name": "User - Get My Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/user/", "host": ["{{baseUrl}}"], "path": ["user", ""] }
+      }
+    },
+    {
+      "name": "Auth - Sign Up",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/signup", "host": ["{{baseUrl}}"], "path": ["auth", "signup"] }
+      }
+    },
+    {
+      "name": "Auth - Sign In",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/signin", "host": ["{{baseUrl}}"], "path": ["auth", "signin"] }
+      }
+    },
+    {
+      "name": "Auth - Send Email OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/email/otp", "host": ["{{baseUrl}}"], "path": ["auth", "email", "otp"] }
+      }
+    },
+    {
+      "name": "Auth - Verify Email OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"code\": \"123456\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/email/verify", "host": ["{{baseUrl}}"], "path": ["auth", "email", "verify"] }
+      }
+    },
+    {
+      "name": "Auth - Send Phone OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phoneNumber\": \"1234567890\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/phone/otp", "host": ["{{baseUrl}}"], "path": ["auth", "phone", "otp"] }
+      }
+    },
+    {
+      "name": "Auth - Verify Phone OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phoneNumber\": \"1234567890\",\n  \"code\": \"123456\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/phone/verify", "host": ["{{baseUrl}}"], "path": ["auth", "phone", "verify"] }
+      }
+    },
+    {
+      "name": "Media - Upload Images",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "image", "type": "file", "src": "" },
+            { "key": "images", "type": "file", "src": "" }
+          ]
+        },
+        "url": { "raw": "{{baseUrl}}/media/upload/images", "host": ["{{baseUrl}}"], "path": ["media", "upload", "images"] }
+      }
+    },
+    {
+      "name": "Media - Get Image",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/media/image/:filename", "host": ["{{baseUrl}}"], "path": ["media", "image", ":filename"] }
+      }
+    },
+    {
+      "name": "Media - Test Route",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/media/test", "host": ["{{baseUrl}}"], "path": ["media", "test"] }
+      }
+    },
+    {
+      "name": "Record - Get All Records",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/record/", "host": ["{{baseUrl}}"], "path": ["record", ""] }
+      }
+    },
+    {
+      "name": "Record - Get Sold Records",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/record/sold", "host": ["{{baseUrl}}"], "path": ["record", "sold"] }
+      }
+    },
+    {
+      "name": "Record - Create Record",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleNumber\": \"MH12AB1234\",\n  \"manufacturer\": \"Maruti\",\n  \"carModel\": \"Swift\",\n  \"variant\": \"VXI\",\n  \"manufacturingDate\": \"2022-01-01\",\n  \"mileage\": 10000,\n  \"color\": \"Red\",\n  \"engineNumber\": \"EN123456\",\n  \"documents\": [],\n  \"images\": [],\n  \"customerTransactions\": [],\n  \"rtoDocuments\": {}\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/record/create", "host": ["{{baseUrl}}"], "path": ["record", "create"] }
+      }
+    },
+    {
+      "name": "Record - Update Record",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mileage\": 12000\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/record/:recordId", "host": ["{{baseUrl}}"], "path": ["record", ":recordId"] }
+      }
+    },
+    {
+      "name": "Record - Mark as Sold",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/record/:recordId/sold", "host": ["{{baseUrl}}"], "path": ["record", ":recordId", "sold"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ]
+}
