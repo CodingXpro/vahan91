@@ -1,4 +1,4 @@
-import { statusResponse } from "../utils/response.utils";
+import { statusResponse } from "../utils/response.utils.js";
 import type { Request, Response } from "express";
 import multer from 'multer';
 import path from 'path';

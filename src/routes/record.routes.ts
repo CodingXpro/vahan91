@@ -1,8 +1,8 @@
 
 import express from 'express';
 import { Router } from 'express';
-import { createRecord, getRecords, getSoldRecords, recordSold, updateRecord } from '../services/record.services';
-import { authMiddleware } from '../middleware/auth.middleware';
+import { createRecord, getRecords, getSoldRecords, recordSold, updateRecord } from '../services/record.services.js';
+import { authMiddleware } from '../middleware/auth.middleware.js';
 
 const router: Router = express.Router();
 

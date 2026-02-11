@@ -3,11 +3,11 @@ import { Router } from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { authMiddleware } from '../middleware/auth.middleware';
+import { authMiddleware } from '../middleware/auth.middleware.js';
 import { 
     uploadImages,
     uploadImagesHandler
-} from '../services/media.services';
+} from '../services/media.services.js';
 
 // Get current directory for ES modules
 const __filename = fileURLToPath(import.meta.url);

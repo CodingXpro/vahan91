@@ -1,7 +1,7 @@
 import express from 'express';
 import { Router } from 'express';
-import { isUserExist, onboarding, getMyProfile } from '../services/user.services';
-import { authMiddleware } from '../middleware/auth.middleware';
+import { isUserExist, onboarding, getMyProfile } from '../services/user.services.js';
+import { authMiddleware } from '../middleware/auth.middleware.js';
 
 const router: Router = express.Router();
 

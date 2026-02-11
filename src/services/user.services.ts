@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
-import { UsersProfile, type IUsers } from '../models/users.models';
-import { UserProfileExtended } from '../models/user_extended.models';
-import { statusResponse } from '../utils/response.utils';
+import { UsersProfile, type IUsers } from '../models/users.models.js';
+import { UserProfileExtended } from '../models/user_extended.models.js';
+import { statusResponse } from '../utils/response.utils.js';
 
 // Dedicated type for onboarding payload
 export type OnBoardingType = {

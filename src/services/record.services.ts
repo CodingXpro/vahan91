@@ -1,9 +1,9 @@
 import type { Request, Response } from 'express';
-import { VehicleRecord } from '../models/vehicle_record.models';
-import { CustomerTransaction } from '../models/customer_transaction.models';
-import { RTODocuments } from '../models/rto_documents.models';
+import { VehicleRecord } from '../models/vehicle_record.models.js';
+import { CustomerTransaction } from '../models/customer_transaction.models.js';
+import { RTODocuments } from '../models/rto_documents.models.js';
 import mongoose from 'mongoose';
-import { statusResponse } from '../utils/response.utils';
+import { statusResponse } from '../utils/response.utils.js';
 
 export const createRecord = async (req: Request, res: Response) => {
     try {

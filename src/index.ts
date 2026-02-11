@@ -1,10 +1,10 @@
 import dotenv from 'dotenv';
 import express from 'express';
-import { ConnectDB } from './config/db';
-import authRoutes from './routes/auth.routes';
-import userRoutes from './routes/user.routes';
-import carRecordRoutes from "./routes/record.routes";
-import mediaRoutes from './routes/media.routes';
+import { ConnectDB } from './config/db.js';
+import authRoutes from './routes/auth.routes.js';
+import userRoutes from './routes/user.routes.js';
+import carRecordRoutes from "./routes/record.routes.js";
+import mediaRoutes from './routes/media.routes.js';
 dotenv.config();
 
 const app = express();

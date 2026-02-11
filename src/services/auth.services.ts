@@ -1,9 +1,9 @@
 import type { Request, Response } from 'express';
-import { UsersProfile } from '../models/users.models';
-import { UserProfileExtended } from '../models/user_extended.models';
+import { UsersProfile } from '../models/users.models.js';
+import { UserProfileExtended } from '../models/user_extended.models.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { statusResponse } from '../utils/response.utils';
+import { statusResponse } from '../utils/response.utils.js';
 import dotenv from 'dotenv';
 dotenv.config();
 

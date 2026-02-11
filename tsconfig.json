@@ -22,6 +22,8 @@
     "moduleDetection": "force",
     "moduleResolution": "bundler"
   },
-  "include": ["src"],
-  "exclude": ["node_modules"]
+  // "include": ["src"],
+  "include": ["src/**/*.ts"],
+  // "exclude": ["node_modules"]
+  "exclude": ["node_modules", "dist"] 
 }

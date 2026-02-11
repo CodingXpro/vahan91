@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { statusResponse } from '../utils/response.utils';
+import { statusResponse } from '../utils/response.utils.js';
 import type { JwtPayload } from 'jsonwebtoken';
 
 // JWT payload shape emitted by signIn: supports email or phoneNumber

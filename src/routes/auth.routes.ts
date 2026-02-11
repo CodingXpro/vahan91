@@ -1,7 +1,7 @@
 import express from 'express';
 import { Router } from 'express';
-import { signUp, signIn, sendEmailOtp, verifyEmailOtp, sendPhoneNumberOtp, verifyPhoneNumberOtp } from '../services/auth.services';
-import { optionalAuthMiddleware } from '../middleware/auth.middleware';
+import { signUp, signIn, sendEmailOtp, verifyEmailOtp, sendPhoneNumberOtp, verifyPhoneNumberOtp } from '../services/auth.services.js';
+import { optionalAuthMiddleware } from '../middleware/auth.middleware.js';
 
 const router: Router = express.Router();
 
