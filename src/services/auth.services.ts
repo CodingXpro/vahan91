@@ -8,8 +8,32 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const saltRounds = 10;
-// Static OTP for development
-const STATIC_OTP = '123456';
+
+// In-memory OTP store (for demo/dev only)
+const otpStore: {
+    [key: string]: { otp: string; expiresAt: number }
+} = {};
+
+function generateOtp() {
+    return Math.floor(100000 + Math.random() * 900000).toString();
+}
+
+function setOtp(key: string, otp: string) {
+    otpStore[key] = { otp, expiresAt: Date.now() + 5 * 60 * 1000 }; // 5 min expiry
+}
+
+function verifyOtp(key: string, otp: string) {
+    const entry = otpStore[key];
+    if (!entry) return false;
+    if (Date.now() > entry.expiresAt) {
+        delete otpStore[key];
+        return false;
+    }
+    if (entry.otp !== otp) return false;
+    delete otpStore[key];
+    return true;
+}
+
 export const signUp = async (req: Request, res: Response) => {
     console.log("email", req.body);
     try {
@@ -81,21 +105,24 @@ export const signIn = async (req: Request, res: Response) => {
     }
 }
 
-// Send email OTP (mocked)
+// Send email OTP (in-memory, no email sent)
 export const sendEmailOtp = async (req: Request, res: Response) => {
     try {
         const { email } = req.body as { email?: string };
         if (!email) {
             return statusResponse.fail(res, 'Email is required', 400);
         }
-        return statusResponse.ok(res, 'OTP sent to email successfully', { email}, 200);
+        const otp = generateOtp();
+        setOtp(`email:${email}`, otp);
+        // In real app, send OTP via email here
+        return statusResponse.ok(res, 'OTP generated for email', { email, otp }, 200); // For dev, return OTP in response
     } catch (error) {
         console.error(error);
         return statusResponse.fail(res, 'Internal Server Error', 500);
     }
 };
 
-// Verify email OTP (mocked)
+// Verify email OTP (in-memory)
 export const verifyEmailOtp = async (req: Request, res: Response) => {
     try {
       const { email, code, password } = req.body as { email?: string; code?: string; password?: string };
@@ -104,11 +131,10 @@ export const verifyEmailOtp = async (req: Request, res: Response) => {
       }
       
       // Hash password if provided
-      const saltRounds = 10;
       const hashedPassword = password ? await bcrypt.hash(password, saltRounds) : undefined;
 
       // Validate OTP
-      const isValid = code === STATIC_OTP;
+      const isValid = verifyOtp(`email:${email}`, code);
       if (!isValid) {
           return statusResponse.fail(res, 'Invalid or expired code', 400);
       }
@@ -185,23 +211,23 @@ export const verifyEmailOtp = async (req: Request, res: Response) => {
     }
 };
 
-// Send phone number OTP (mocked)
+// Send phone number OTP (in-memory, no SMS sent)
 export const sendPhoneNumberOtp = async (req: Request, res: Response) => {
     try {
         const { phoneNumber } = req.body as { phoneNumber?: string };
         if (!phoneNumber) {
             return statusResponse.fail(res, 'Phone number is required', 400);
         }
-
-        // In future: integrate real email service to send OTP
-        // For now, respond as if we sent the OTP
-        return statusResponse.ok(res, 'OTP sent to phone number successfully', { phoneNumber }, 200);
+        const otp = generateOtp();
+        setOtp(`phone:${phoneNumber}`, otp);
+        // In real app, send OTP via SMS here
+        return statusResponse.ok(res, 'OTP generated for phone', { phoneNumber, otp }, 200); // For dev, return OTP in response
     } catch (error) {
         return statusResponse.fail(res, 'Internal Server Error', 500);
     }
 };
 
-// Verify phone number OTP (mocked)
+// Verify phone number OTP (in-memory)
 export const verifyPhoneNumberOtp = async (req: Request, res: Response) => {
     try {
         const { phoneNumber, code } = req.body as { phoneNumber?: string; code?: string };
@@ -209,7 +235,7 @@ export const verifyPhoneNumberOtp = async (req: Request, res: Response) => {
             return statusResponse.fail(res, 'Phone number and code are required', 400);
         }
 
-        const isValid = code === STATIC_OTP;
+        const isValid = verifyOtp(`phone:${phoneNumber}`, code);
         if (!isValid) {
             return statusResponse.fail(res, 'Invalid or expired code', 400);
         }

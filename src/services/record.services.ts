@@ -6,9 +6,6 @@ import mongoose from 'mongoose';
 import { statusResponse } from '../utils/response.utils';
 
 export const createRecord = async (req: Request, res: Response) => {
-    const session = await mongoose.startSession();
-    session.startTransaction();
-    
     try {
         // Get userId from JWT middleware context
         const userId = (req.user as any)?.user_id as string | undefined;
@@ -62,7 +59,7 @@ export const createRecord = async (req: Request, res: Response) => {
             images
         });
 
-        const savedVehicleRecord = await vehicleRecord.save({ session });
+        const savedVehicleRecord = await vehicleRecord.save();
 
         let savedTransactions = [];
         let savedRTODocuments = null;
@@ -87,7 +84,6 @@ export const createRecord = async (req: Request, res: Response) => {
 
                 // Validate required transaction fields
                 if (!recordTransactionType || !transactionType || !name || !contact || !address || !transactionDate || !paymentMode || !amount) {
-                    await session.abortTransaction();
                     return statusResponse.fail(res, 'Missing required fields for customer transaction', 400);
                 }
 
@@ -108,14 +104,13 @@ export const createRecord = async (req: Request, res: Response) => {
                     receipt
                 });
 
-                const savedTransaction = await transaction.save({ session });
+                const savedTransaction = await transaction.save();
                 savedTransactions.push(savedTransaction);
 
                 // Update vehicle record with transaction reference
                 await VehicleRecord.findByIdAndUpdate(
                     savedVehicleRecord._id,
-                    { $push: { transactions: savedTransaction._id } },
-                    { session }
+                    { $push: { transactions: savedTransaction._id } }
                 );
             }
         }
@@ -140,17 +135,14 @@ export const createRecord = async (req: Request, res: Response) => {
                 otherDocuments
             });
 
-            savedRTODocuments = await rtoDoc.save({ session });
+            savedRTODocuments = await rtoDoc.save();
 
             // Update vehicle record with RTO documents reference
             await VehicleRecord.findByIdAndUpdate(
                 savedVehicleRecord._id,
-                { rtoDocuments: savedRTODocuments._id },
-                { session }
+                { rtoDocuments: savedRTODocuments._id }
             );
         }
-
-        await session.commitTransaction();
 
         // Return success response with populated data
         return statusResponse.ok(
@@ -166,7 +158,6 @@ export const createRecord = async (req: Request, res: Response) => {
         );
 
     } catch (error) {
-        await session.abortTransaction();
         console.error('Error creating vehicle record:', error);
         return statusResponse.fail(
             res, 
@@ -174,15 +165,10 @@ export const createRecord = async (req: Request, res: Response) => {
             500,
             { error: error instanceof Error ? error.message : 'Unknown error' }
         );
-    } finally {
-        session.endSession();
     }
 }
 
 export const updateRecord = async (req: Request, res: Response) => {
-    const session = await mongoose.startSession();
-    session.startTransaction();
-    
     try {
         // Get userId from JWT middleware context
         const userId = (req.user as any)?.user_id as string | undefined;
@@ -249,7 +235,7 @@ export const updateRecord = async (req: Request, res: Response) => {
         const updatedVehicleRecord = await VehicleRecord.findByIdAndUpdate(
             recordId,
             updateData,
-            { new: true, session }
+            { new: true }
         );
 
         let updatedTransactions = [];
@@ -276,7 +262,6 @@ export const updateRecord = async (req: Request, res: Response) => {
                 // Always create new transaction (don't update existing ones)
                 // This allows multiple transactions of different types
                 if (!recordTransactionType || !transactionType || !name || !contact || !address || !transactionDate || !paymentMode || !amount) {
-                    await session.abortTransaction();
                     return statusResponse.fail(res, 'Missing required fields for new customer transaction', 400);
                 }
 
@@ -297,14 +282,13 @@ export const updateRecord = async (req: Request, res: Response) => {
                     receipt
                 });
 
-                const savedTransaction = await newTransaction.save({ session });
+                const savedTransaction = await newTransaction.save();
                 updatedTransactions.push(savedTransaction);
 
                 // Update vehicle record with transaction reference
                 await VehicleRecord.findByIdAndUpdate(
                     recordId,
-                    { $push: { transactions: savedTransaction._id } },
-                    { session }
+                    { $push: { transactions: savedTransaction._id } }
                 );
             }
         }
@@ -334,7 +318,7 @@ export const updateRecord = async (req: Request, res: Response) => {
                 updatedRTODocuments = await RTODocuments.findByIdAndUpdate(
                     existingRTODocs._id,
                     rtoUpdateData,
-                    { new: true, session }
+                    { new: true }
                 );
             } else {
                 // Create new RTO documents if they don't exist
@@ -348,18 +332,15 @@ export const updateRecord = async (req: Request, res: Response) => {
                     otherDocuments
                 });
 
-                updatedRTODocuments = await newRTODoc.save({ session });
+                updatedRTODocuments = await newRTODoc.save();
 
                 // Update vehicle record with RTO documents reference
                 await VehicleRecord.findByIdAndUpdate(
                     recordId,
-                    { rtoDocuments: updatedRTODocuments._id },
-                    { session }
+                    { rtoDocuments: updatedRTODocuments._id }
                 );
             }
         }
-
-        await session.commitTransaction();
 
         return statusResponse.ok(
             res, 
@@ -370,7 +351,6 @@ export const updateRecord = async (req: Request, res: Response) => {
         );
 
     } catch (error) {
-        await session.abortTransaction();
         console.error('Error updating vehicle record:', error);
         return statusResponse.fail(
             res, 
@@ -378,8 +358,6 @@ export const updateRecord = async (req: Request, res: Response) => {
             500,
             { error: error instanceof Error ? error.message : 'Unknown error' }
         );
-    } finally {
-        session.endSession();
     }
 }
 
